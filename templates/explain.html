@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Объяснение — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">МОДУЛЬ <span class="accent">ОБЪЯСНЕНИЙ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <div class="explain-card">
+        <div class="explain-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#ef4444" stroke-width="4"/>
+                <text x="50" y="65" text-anchor="middle" fill="#ef4444" font-size="40" font-family="monospace">?</text>
+            </svg>
+        </div>
+        <h2>Объяснение для автомобиля #{{ car_id }}</h2>
+        <div class="explain-text">
+            {{ explanation }}
+        </div>
+    </div>
+</div>
+{% endblock %}

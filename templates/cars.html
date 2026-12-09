@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Автомобили — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">ПАРК <span class="accent">АВТОМОБИЛЕЙ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="cars-grid">
+    {% for car in cars %}
+    <div class="car-card">
+        <div class="car-card-header">
+            <div class="car-wheel">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#ef4444" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="8" fill="#ef4444"/>
+                    <line x1="50" y1="5" x2="50" y2="25" stroke="#ef4444" stroke-width="2"/>
+                    <line x1="50" y1="75" x2="50" y2="95" stroke="#ef4444" stroke-width="2"/>
+                    <line x1="5" y1="50" x2="25" y2="50" stroke="#ef4444" stroke-width="2"/>
+                    <line x1="75" y1="50" x2="95" y2="50" stroke="#ef4444" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="car-id">#{{ car.id }}</div>
+        </div>
+        <h3 class="car-name">{{ car.brand }} {{ car.model }}</h3>
+        <div class="car-details">
+            <div class="detail-row">
+                <span class="detail-label">Класс:</span>
+                <span class="detail-value accent">{{ car.class }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Топливо:</span>
+                <span class="detail-value">{{ car.fuel }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Уровень:</span>
+                <span class="detail-value">{{ car.level }}%</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Зона:</span>
+                <span class="detail-value">{{ car.zone }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Статус:</span>
+                <span class="detail-value status-{{ car.status }}">{{ car.status }}</span>
+            </div>
+            <div class="detail-row price-row">
+                <span class="detail-label">Цена/час:</span>
+                <span class="detail-value accent">{{ car.price }} ₽</span>
+            </div>
+        </div>
+
+        <div class="car-actions" style="display: flex; flex-direction: column; gap: 5px;">
+            <div style="display: flex; gap: 5px;">
+                <a href="/explain/{{ car.id }}" class="btn-explain">Объяснить</a>
+                <button class="btn-explain" onclick="showSuitableUsers({{ car.id }})">Кому подходит</button>
+            </div>
+    
+            {% if car.status == 'free' or car.status == 'busy' %}
+            <button class="btn-primary" style="padding: 8px; font-size: 11px; background: transparent; border: 1px solid #eab308; color: #eab308;" onclick="sendToService({{ car.id }})">
+                ⚠️ На обслуживание
+            </button>
+            {% elif car.status == 'refueling' or car.status == 'charging' %}
+            <button class="btn-primary" style="padding: 8px; font-size: 11px;" onclick="returnFromService({{ car.id }})">
+                ✅ Вернуть в строй
+            </button>
+            {% endif %}
+        </div>
+
+        <div id="modal-{{ car.id }}" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal({{ car.id }})">&times;</span>
+                <h3>Клиенты, которые могут позволить {{ car.brand }} {{ car.model }}</h3>
+                <div id="modal-body-{{ car.id }}">Загрузка...</div>
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

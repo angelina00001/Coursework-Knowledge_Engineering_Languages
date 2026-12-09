@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Клиенты — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">VIP <span class="accent">КЛИЕНТЫ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<!-- добавление -->
+<div class="section">
+    <h2 class="section-title">ДОБАВИТЬ <span class="accent">КЛИЕНТА</span></h2>
+    <form id="add-user-form" class="form" novalidate>
+        <div class="form-row">
+            <label>Имя клиента *</label>
+            <input type="text" name="name" placeholder="Иванов Иван"
+                   minlength="2" maxlength="50"
+                   pattern="[А-Яа-яЁёA-Za-z\s\-]+" required>
+            <span class="field-error" id="error-name"></span>
+        </div>
+        <div class="form-row">
+            <label>Рейтинг *</label>
+            <input type="number" name="rating" placeholder="0.0 – 5.0"
+                   min="0" max="5" step="0.1" required>
+            <span class="field-error" id="error-rating"></span>
+        </div>
+        <div class="form-row">
+            <label>Статус *</label>
+            <select name="status" required>
+                <option value="">— Выберите статус —</option>
+                <option value="vip">VIP</option>
+                <option value="premium">Premium</option>
+                <option value="standard">Standard</option>
+            </select>
+            <span class="field-error" id="error-status"></span>
+        </div>
+        <div class="form-row">
+            <label>Баланс (₽) *</label>
+            <input type="number" name="balance" placeholder="0 – 100 000 000"
+                   min="0" max="100000000" step="1000" required>
+            <span class="field-error" id="error-balance"></span>
+        </div>
+        <p class="form-hint">ID будет присвоен автоматически</p>
+        <button type="submit" class="btn-primary">Добавить клиента</button>
+    </form>
+</div>
+
+<div class="section">
+    <h2 class="section-title">СПИСОК <span class="accent">КЛИЕНТОВ</span></h2>
+    <div class="users-grid">
+    {% for user in users %}
+    <div class="user-card">
+        <div class="user-avatar status-{{ user.status }}">
+            {{ user.name[0] }}
+        </div>
+        <h3 class="user-name">{{ user.name }}</h3>
+        <div class="user-details">
+            <div class="detail-row">
+                <span class="detail-label">ID:</span>
+                <span class="detail-value">{{ user.id }}</span>
+            </div>
+                <div class="detail-row">
+                <span class="detail-label">Рейтинг:</span>
+                <span class="detail-value accent">★ {{ user.rating }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Статус:</span>
+                <span class="detail-value">{{ user.status }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Баланс:</span>
+                <span class="detail-value">{{ user.balance }} ₽</span>
+            </div>
+        </div>
+        <div class="user-actions">
+            <a href="/user/{{ user.id }}" class="btn-primary-small">Подробнее</a>
+            <button class="btn-delete" data-user-id="{{ user.id }}">Удалить</button>
+        </div>
+    </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}

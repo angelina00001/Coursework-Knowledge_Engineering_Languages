@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Ценообразование — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">ДИНАМИЧЕСКОЕ <span class="accent">ЦЕНООБРАЗОВАНИЕ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        Цена зависит от спроса в зоне. При высоком спросе — цена выше,
+        при низком — базовая.
+    </p>
+</div>
+
+<div class="pricing-grid">
+    {% for item in pricing %}
+    <div class="pricing-card">
+        <div class="pricing-header">
+            <h3>{{ item.zone }}</h3>
+            <span class="demand-badge demand-{{ item.demand }}">
+                {{ item.demand }}
+            </span>
+        </div>
+        <div class="pricing-body">
+            <div class="price-row">
+                <span class="price-label">Базовая цена:</span>
+                <span class="price-value">{{ item.base_price }} ₽</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">Спрос:</span>
+                <span class="price-value">{{ item.demand }}</span>
+            </div>
+            <div class="price-row final">
+                <span class="price-label">Итоговая цена:</span>
+                <span class="price-value accent">{{ item.final_price }} ₽</span>
+            </div>
+        </div>
+        <div class="pricing-explanation">
+            <strong>Объяснение:</strong> {{ item.explanation }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

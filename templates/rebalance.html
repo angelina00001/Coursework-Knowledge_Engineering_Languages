@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Перебалансировка — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">ПЕРЕБАЛАНСИРОВКА <span class="accent">ПАРКА</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        Система анализирует спрос и количество машин в зонах.
+        Если спрос высокий, а машин мало — требуется перебалансировка.
+    </p>
+</div>
+
+{% if rebalance %}
+<div class="rebalance-list">
+    {% for item in rebalance %}
+    <div class="rebalance-card">
+        <div class="rebalance-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="50" r="15" fill="none" stroke="#ef4444" stroke-width="3"/>
+                <circle cx="70" cy="50" r="15" fill="none" stroke="#ef4444" stroke-width="3"/>
+                <line x1="45" y1="50" x2="55" y2="50" stroke="#ef4444" stroke-width="3"/>
+                <polygon points="55,45 65,50 55,55" fill="#ef4444"/>
+            </svg>
+        </div>
+        <div class="rebalance-info">
+            <h3>Зона: {{ item.zone }}</h3>
+            <p>Автомобилей: <span class="accent">{{ item.count }}</span></p>
+            <p class="warning">Требуется перебалансировка</p>
+            <div class="explanation-box">
+                <strong>Объяснение:</strong> {{ item.explanation }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>Перебалансировка не требуется. Все зоны сбалансированы.</p>
+</div>
+{% endif %}
+{% endblock %}

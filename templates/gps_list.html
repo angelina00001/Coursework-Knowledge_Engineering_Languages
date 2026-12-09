@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}GPS-перемещения — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">АНАЛИЗ <span class="accent">ПЕРЕМЕЩЕНИЙ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        GPS-данные по всем бронированиям. Система анализирует маршруты,
+        рассчитывает расстояния и средние скорости.
+    </p>
+</div>
+
+<div class="gps-grid">
+    {% for b in bookings %}
+    <div class="gps-card">
+        <div class="gps-header">
+            <h3>Бронирование #{{ b.id }}</h3>
+            <div class="gps-icon">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="8" fill="#ef4444"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+        <div class="gps-details">
+            <div class="detail-row">
+                <span class="detail-label">Клиент:</span>
+                <span class="detail-value">#{{ b.user }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Авто:</span>
+                <span class="detail-value">#{{ b.car }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Маршрут:</span>
+                <span class="detail-value">{{ b.zone_from }} → {{ b.zone_to }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Время:</span>
+                <span class="detail-value">{{ b.time_start }} – {{ b.time_end }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">GPS-точек:</span>
+                <span class="detail-value accent">{{ b.gps_count }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Ср. скорость:</span>
+                <span class="detail-value accent">{{ b.avg_speed }}</span>
+            </div>
+        </div>
+        <a href="/gps/{{ b.id }}" class="btn-explain">Подробнее</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

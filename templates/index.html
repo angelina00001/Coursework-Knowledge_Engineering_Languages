@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Дашборд — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">СИСТЕМА <span class="accent">УПРАВЛЕНИЯ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<!-- Статистика -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" stroke-width="4"/>
+                <circle cx="50" cy="50" r="15" fill="#ef4444"/>
+            </svg>
+        </div>
+        <div class="stat-value">{{ cars_count }}</div>
+        <div class="stat-label">Автомобилей</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="30" r="15" fill="none" stroke="#ef4444" stroke-width="4"/>
+                <path d="M 20 80 Q 50 50 80 80" fill="none" stroke="#ef4444" stroke-width="4"/>
+            </svg>
+        </div>
+        <div class="stat-value">{{ users_count }}</div>
+        <div class="stat-label">Клиентов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="30" width="60" height="40" fill="none" stroke="#ef4444" stroke-width="4"/>
+                <line x1="35" y1="50" x2="65" y2="50" stroke="#ef4444" stroke-width="3"/>
+            </svg>
+        </div>
+        <div class="stat-value">{{ bookings_count }}</div>
+        <div class="stat-label">Бронирований</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 90,90 10,90" fill="none" stroke="#ef4444" stroke-width="4"/>
+            </svg>
+        </div>
+        <div class="stat-value">{{ zones_count }}</div>
+        <div class="stat-label">Зон</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">БЫСТРЫЕ <span class="accent">ДЕЙСТВИЯ</span></h2>
+    <div class="red-stripe-small"></div>
+    <div class="actions-grid">
+        <a href="/cars" class="action-card">
+            <h3>Автомобили</h3>
+            <p>Просмотр всего парка</p>
+        </a>
+        <a href="/booking" class="action-card">
+            <h3>Создать поездку</h3>
+            <p>Бронирование с GPS</p>
+        </a>
+        <a href="/demand" class="action-card">
+            <h3>Прогноз спроса</h3>
+            <p>ML-модель</p>
+        </a>
+        <a href="/rebalance" class="action-card">
+            <h3>Перебалансировка</h3>
+            <p>Рекомендации</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

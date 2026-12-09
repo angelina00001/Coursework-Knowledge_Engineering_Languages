@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Семантическая сеть — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">СЕМАНТИЧЕСКАЯ <span class="accent">СЕТЬ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        Семантическая сеть отображает связи между пользователями, автомобилями и зонами.
+        Пользователи бронируют автомобили, автомобили находятся в зонах.
+    </p>
+</div>
+
+<div id="network" class="network-container"></div>
+
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<script>
+fetch('/api/graph_data')
+    .then(response => response.json())
+    .then(data => {
+        const nodes = new vis.DataSet(data.nodes.map(n => ({
+            id: n.id,
+            label: n.label,
+            title: n.title,
+            color: n.group === 'user' ? '#ef4444' :
+                   n.group === 'car' ? '#3b82f6' : '#22c55e',
+            font: { color: '#ffffff', size: 14, face: 'JetBrains Mono' }
+        })));
+
+        const edges = new vis.DataSet(data.edges.map(e => ({
+            from: e.from,
+            to: e.to,
+            label: e.label,
+            font: { color: '#ffffff', size: 11, face: 'JetBrains Mono' },
+            color: { color: '#666666' },
+            arrows: 'to'
+        })));
+
+        const container = document.getElementById('network');
+        const options = {
+            nodes: {
+                shape: 'dot',
+                size: 25,
+                borderWidth: 2
+            },
+            edges: {
+                width: 2,
+                smooth: { type: 'continuous' }
+            },
+            physics: {
+                stabilization: true,
+                barnesHut: { gravitationalConstant: -3000 }
+            },
+            background: '#0a0a0a'
+        };
+
+        new vis.Network(container, { nodes, edges }, options);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VIP Каршеринг{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#ef4444" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="#ef4444" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="10" fill="#ef4444"/>
+                    <line x1="50" y1="5" x2="50" y2="25" stroke="#ef4444" stroke-width="3"/>
+                    <line x1="50" y1="75" x2="50" y2="95" stroke="#ef4444" stroke-width="3"/>
+                    <line x1="5" y1="50" x2="25" y2="50" stroke="#ef4444" stroke-width="3"/>
+                    <line x1="75" y1="50" x2="95" y2="50" stroke="#ef4444" stroke-width="3"/>
+                </svg>
+                <span class="logo-text">VIP<span class="accent">CARSHARING</span></span>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Дашборд</a>
+                <a href="/cars" class="nav-link">Авто</a>
+                <a href="/users" class="nav-link">Клиенты</a>
+                <a href="/booking" class="nav-link">Поездка</a>
+                <a href="/demand" class="nav-link">Спрос</a>
+                <a href="/pricing" class="nav-link">Цены</a>
+                <a href="/tariffs" class="nav-link">Тарифы</a>
+                <a href="/history" class="nav-link">История</a>
+                <a href="/gps" class="nav-link">GPS</a>
+                <a href="/rebalance" class="nav-link">Перебаланс</a>
+                <a href="/semantic" class="nav-link">Сеть</a>
+            </nav>
+        </div>
+        <div class="header-stripe"></div>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-stripe"></div>
+        <p>Курсовая работа • Вариант 15 • Премиальный каршеринг</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

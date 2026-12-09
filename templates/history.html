@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}История — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">ИСТОРИЧЕСКИЕ <span class="accent">ДАННЫЕ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        Исторические данные о спросе по часам, зонам, дням недели и погоде.
+        Используются для обучения ML-модели и прогнозирования спроса.
+    </p>
+</div>
+
+<!-- Статистика по погоде -->
+<div class="section">
+    <h2 class="section-title">СТАТИСТИКА ПО <span class="accent">ПОГОДЕ</span></h2>
+    <div class="red-stripe-small"></div>
+    <div class="stats-grid-3">
+        {% for s in weather_stats %}
+        <div class="stat-card">
+            <div class="stat-value">{{ s.count }}</div>
+            <div class="stat-label">
+                {% if s.weather == 'clear' %}Ясно
+                {% elif s.weather == 'rain' %}Дождь
+                {% elif s.weather == 'snow' %}Снег
+                {% else %}{{ s.weather }}{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Статистика по дням -->
+<div class="section">
+    <h2 class="section-title">СТАТИСТИКА ПО <span class="accent">ДНЯМ</span></h2>
+    <div class="red-stripe-small"></div>
+    <div class="stats-grid-2">
+        {% for s in day_stats %}
+        <div class="stat-card">
+            <div class="stat-value">{{ s.count }}</div>
+            <div class="stat-label">
+                {% if s.day_type == 'weekday' %}Будние
+                {% elif s.day_type == 'weekend' %}Выходные
+                {% else %}{{ s.day_type }}{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Таблица истории -->
+<div class="section">
+    <h2 class="section-title">ПОЛНАЯ <span class="accent">ТАБЛИЦА</span></h2>
+    <div class="red-stripe-small"></div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Час</th>
+                <th>Зона</th>
+                <th>День недели</th>
+                <th>Погода</th>
+                <th>Спрос</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.hour }}:00</td>
+                <td>{{ h.zone }}</td>
+                <td>{{ h.day_type }}</td>
+                <td>{{ h.weather }}</td>
+                <td>
+                    <span class="demand-badge demand-{{ h.demand }}">
+                        {{ h.demand }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Тарифы — VIP Каршеринг{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">ТАРИФЫ <span class="accent">АРЕНДЫ</span></h1>
+    <div class="red-stripe"></div>
+</div>
+
+<div class="section">
+    <p class="section-description">
+        Тарифы различаются по цене за минуту, час и день.
+        Каждый тариф соответствует определённому классу автомобилей.
+    </p>
+</div>
+
+<div class="tariffs-grid">
+    {% for t in tariffs %}
+    <div class="tariff-card">
+        <div class="tariff-header">
+            <h3>{{ t.name }}</h3>
+            <div class="tariff-icon">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="15" fill="#ef4444"/>
+                </svg>
+            </div>
+        </div>
+        <div class="tariff-prices">
+            <div class="price-row">
+                <span class="price-label">За минуту:</span>
+                <span class="price-value accent">{{ t.per_min }} ₽</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">За час:</span>
+                <span class="price-value accent">{{ t.per_hour }} ₽</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">За день:</span>
+                <span class="price-value accent">{{ t.per_day }} ₽</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h2 class="section-title">СООТВЕТСТВИЕ <span class="accent">КЛАССОВ</span></h2>
+    <div class="red-stripe-small"></div>
+    <div class="class-map">
+        {% for cls, tariff in class_map.items() %}
+        <div class="class-map-item">
+            <span class="class-name">{{ cls }}</span>
+            <span class="class-arrow">→</span>
+            <span class="class-tariff accent">{{ tariff }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
